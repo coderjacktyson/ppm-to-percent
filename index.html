@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPM to Percent Calculator</title>
+<style>body{font-family:Arial,sans-serif;max-width:640px;margin:40px auto;padding:0 20px;line-height:1.6;color:#17202a}label{display:block;font-weight:bold;margin-top:18px}input{width:100%;padding:10px;margin-top:6px;box-sizing:border-box}button{margin-top:16px;padding:10px 22px;background:#0969da;color:#fff;border:0;border-radius:6px;cursor:pointer}#result{font-size:1.3em;font-weight:bold;margin-top:20px}</style>
+</head>
+<body>
+<h1>PPM to Percent Calculator</h1>
+<p>Convert parts per million from water, pool and laboratory readings into a percentage with this <a href="https://percentagedecreasecalculator.com/ppm-to-percent/">ppm to percent calculator</a>. The formula is percent = ppm / 10000, because 10000 ppm equals 1%.</p>
+<label for="ppm">Parts per million (ppm)</label>
+<input id="ppm" type="number" step="any" placeholder="e.g. 5000">
+<button type="button" onclick="calculate()">Calculate</button>
+<p id="result" aria-live="polite"></p>
+<script>
+function calculate(){
+  var value=parseFloat(document.getElementById('ppm').value);
+  var result=document.getElementById('result');
+  if(isNaN(value)){result.textContent='Please enter a ppm value.';return;}
+  var percent=value/10000;
+  result.textContent=value+' ppm = '+parseFloat(percent.toFixed(10))+'%';
+}
+</script>
+</body>
+</html>
